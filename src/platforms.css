@@ -55,6 +55,18 @@
   padding: 0;
 }
 
+#case-study[data-case="stonebuddy"] .platform-group.is-stone .platform-grid,
+#case-study[data-case="summit"] .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+#case-study[data-case="stonebuddy"] .platform-group.is-stone-app .platform-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: clamp(14px, 2vw, 28px); align-items: start; }
+#case-study[data-case="stonebuddy"] .platform-group.is-stone-app .platform-grid figure:first-child { grid-column: auto; }
+#case-study[data-case="stonebuddy"] .platform-group.is-stone-app .platform-image { border-radius: 12px; border: 1px solid rgba(17, 17, 17, .08); }
+#case-study[data-case="stonebuddy"] .platform-image img,
+#case-study[data-case="summit"] .platform-image img { width: 100%; height: auto; object-fit: contain; }
+#case-study[data-case="summit"] .platform-group > header { min-height: 0; padding-bottom: 24px; }
+@media (max-width: 700px) {
+  #case-study[data-case="summit"] .platform-grid { grid-template-columns: 1fr; }
+}
+
 .case-method {
   padding: clamp(76px, 9vw, 140px) 0 clamp(70px, 8vw, 126px);
   border-top: 2px solid var(--ink);

@@ -67,12 +67,15 @@
   box-shadow: 0 14px 38px rgba(0, 0, 0, .08);
   isolation: isolate;
   transform: none;
+  cursor: none;
 }
 
 .work .project:nth-child(2) { top: clamp(116px, 11vw, 168px); }
 .work .project:nth-child(3) { top: clamp(128px, 12vw, 184px); }
 .work .project:nth-child(4) { top: clamp(140px, 13vw, 200px); }
 .work .project:nth-child(5) { top: clamp(152px, 14vw, 216px); }
+.work .project:nth-child(6) { top: clamp(164px, 15vw, 232px); }
+.work .project:nth-child(7) { top: clamp(176px, 16vw, 248px); }
 
 .work .project.reveal,
 .work .project.reveal.is-visible {
@@ -120,12 +123,17 @@
 .work .project-meta {
   position: absolute;
   z-index: 2;
-  right: 16px;
-  bottom: 16px;
-  max-width: min(82%, 420px);
-  padding: 11px 14px 10px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, .94);
+  left: 20px;
+  right: auto;
+  bottom: 20px;
+  max-width: min(80%, 490px);
+  box-sizing: border-box;
+  padding: clamp(18px, 2vw, 30px) clamp(20px, 2.3vw, 36px);
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .68);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   color: var(--ink);
   transform: none;
   transition: transform .45s cubic-bezier(.22, 1, .36, 1), background .35s;
@@ -133,17 +141,19 @@
 
 .work .project-meta h3 {
   margin: 0 0 3px;
-  font-size: clamp(17px, 1.5vw, 26px);
+  font-size: clamp(23px, 2.1vw, 34px);
   font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: -.065em;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .work .project-meta p {
   max-width: none;
   margin: 0;
   color: #606060;
-  font-size: clamp(11px, .82vw, 14px);
+  font-size: clamp(13px, 1vw, 16px);
   line-height: 1.35;
   letter-spacing: -.02em;
 }
@@ -152,7 +162,7 @@
 
 .work .project:hover .project-media { transform: none; }
 .work .project:hover .project-media img { transform: scale(1.045); }
-.work .project:hover .project-meta { transform: translateY(-5px); background: #fff; }
+.work .project:hover .project-meta { transform: translateY(-5px); background: rgba(255, 255, 255, .78); }
 
 @media (max-width: 700px) {
   .work {
@@ -179,8 +189,8 @@
 
   .work .project-media { height: min(74vw, 460px); }
   .work .project-number { top: 13px; left: 14px; }
-  .work .project-meta { right: 10px; bottom: 10px; padding: 9px 11px 8px; }
-  .work .project-meta h3 { font-size: 17px; }
+  .work .project-meta { left: 12px; right: auto; bottom: 12px; padding: 14px 16px; }
+  .work .project-meta h3 { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

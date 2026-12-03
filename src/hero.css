@@ -373,10 +373,11 @@ nav a,
   max-width: none;
   margin: 0;
   color: var(--ink);
-  font-size: clamp(96px, 12.4vw, 255px);
+  gap: clamp(24px, 4vw, 72px);
+  font-size: clamp(54px, 9vw, 160px);
   font-weight: 600;
-  line-height: .9;
-  letter-spacing: -.095em;
+  line-height: 1.05;
+  letter-spacing: -.035em;
   white-space: nowrap;
 }
 
@@ -386,8 +387,8 @@ nav a,
 }
 
 .mono-hero .hero-title span:last-child {
-  margin-right: -.07em;
-  font-size: .83em;
+  margin-right: 0;
+  font-size: .68em;
 }
 
 @media (max-width: 700px) {

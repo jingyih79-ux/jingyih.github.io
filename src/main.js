@@ -381,10 +381,35 @@ const cases = {
   }
 };
 
+const stoneSections = [
+  ['brand', '品牌规范', '从 Stonetek 延展品牌识别', ['STONEBUDDY 的品牌设计从四通服务器品牌 Stonetek 出发，沿用其原有品牌色，使应用与服务器产品在视觉上保持关联。', 'Logo 以字母 S 为切入点延展设计，通过图形与标准字的组合，建立 STONEBUDDY 独立且统一的品牌识别。设计同时整理了标识的网格、组合、色彩与字体规范，为后续在不同平台和场景中的使用提供依据。'], ['品牌关联', 'Logo 设计', '色彩与字体', '视觉规范'], ['brand-3.jpg','brand-4.jpg','brand-13.jpg','brand-14.jpg']],
+  ['pc', 'PC 界面', '全场景 AI 办公工作台', ['PC 端是 STONEBUDDY 的主要办公界面，将智能对话、办公任务与成果信息集中在工作台中。用户可以从首页发起工作需求，并查看任务产生的内容。', '界面围绕消息、群聊、资料库与技能组织主要功能，为日常沟通、信息查找和工具使用提供清晰入口。左侧导航连接不同工作模块，主区域承载当前任务，右侧集中呈现成果信息。', '设计通过稳定的信息分区和一致的界面语言，让用户在对话、协作与资料管理之间切换时，能够理解当前位置和可用操作。'], ['工作台布局','智能对话','团队协作','资料与技能入口'], ['pc/home.jpg','pc/library.jpg','pc/skills.jpg','pc/messages.jpg','pc/group.jpg']],
+  ['app','App 界面','随时沟通与发起任务',['App 端将 STONEBUDDY 的办公能力延伸至移动场景，围绕首页、消息与群聊组织主要体验。用户可以通过首页输入工作需求，也可以在消息和群聊中查看信息、与团队成员沟通。','设计结合手机屏幕尺寸和移动端操作方式，重新安排内容层级与功能入口，延续 PC 端的品牌视觉和核心体验，让用户在不同设备上保持熟悉的使用感受。'],['移动端适配','对话入口','消息查看','群聊沟通'],['app/home.jpg','app/messages.jpg','app/group-updated.jpg']],
+  ['admin','管理后台','清晰组织管理信息',['管理后台为 STONEBUDDY 提供集中管理入口。设计围绕后台的使用场景组织导航与页面内容，让管理者能够找到所需功能，并查看相应信息。','后台延续 STONEBUDDY 的品牌色彩和界面语言，同时根据管理场景的信息密度调整布局，保持清晰、易读的操作体验。'],['管理入口','信息层级','界面一致性'],['admin/home.jpg']],
+  ['web','官网','建立产品认知',['官网面向对外展示场景，介绍 STONEBUDDY 的产品定位与核心能力，帮助访问者了解其作为 AI 办公应用的使用方式，以及与 STONE BUDDY AIO 一体机的关系。','设计沿用 STONEBUDDY 的品牌标识与色彩，通过页面内容的组织与视觉呈现，保持官网与应用之间的品牌一致性。'],['产品介绍','品牌识别','内容层级','多端一致性'],['web/home.jpg']]
+];
+cases.stonebuddy = {
+  title:'STONEBUDDY', kicker:'独立部署版 AI 办公应用', summary:'为四通集团设计的独立部署版 AI 办公应用，与 G5208 服务器共同组成 STONE BUDDY AIO 一体机交付。作为支持本地化部署的全场景 AI 办公工作台，STONEBUDDY 集智能对话、多模态办公、消息、资料库与技能于一体。',
+  tags:['全平台 UI 设计','Logo 设计','品牌视觉设计','宣传物料设计'], facts:[['项目类型','独立部署版 AI 办公应用'],['设计职责','App、PC、管理后台、官网及品牌设计']],
+  detailSections:[['前期调研与设计方法',['STONEBUDDY 是为四通集团设计的独立部署版 AI 办公应用，随 G5208 服务器一同组成 STONE BUDDY AIO 一体机交付。一体机将服务器与应用结合，为企业提供支持本地化部署的 AI 办公工作台。产品面向日常工作场景，将 AI 对话、办公任务、团队消息和资料管理组织在同一工作环境中。','项目初期，我与产品经理共同讨论产品定位和功能需求，重点梳理用户在办公过程中如何发起任务、获取信息、使用工具，以及与团队成员沟通。核心需求包括：通过智能对话表达工作需求；处理多模态办公内容；在消息和群聊中开展沟通；通过资料库查找和管理信息；以及通过技能入口使用不同的能力。','在设计方法上，我围绕上述需求梳理功能之间的关系和主要使用路径，明确各模块在工作台中的位置。PC 端重点呈现任务入口、对话区域与成果信息，同时为消息、资料库和技能提供清晰的导航；移动端则结合手机屏幕和使用场景，重新组织首页与消息界面。','除用户端外，项目还覆盖管理后台和官网设计。管理后台承接产品管理场景，官网用于对外介绍产品。各平台在满足自身使用需求的同时，保持一致的视觉语言和操作体验。']]],
+  openingImage:'./images/stonebuddy/cover.jpg', images:[], projectLink:{href:'https://www.stonebuddy.ai',label:'访问官网 ↗',chapterId:'web',showInHeader:true},
+  chapterSections:stoneSections.map(([id,eyebrow,title,paragraphs,focus],i)=>({id,index:String(i+1).padStart(2,'0'),eyebrow,title,paragraphs,focus})),
+  chapterNavigation:stoneSections.map(([id,label],i)=>({index:String(i+1).padStart(2,'0'),label,target:id})),
+  platforms:stoneSections.map(([id,type,title,paragraphs,focus,images])=>({type,chapterId:id,layout:id==='app'?'stone-app':'stone',images:images.map((src,i)=>({src:`./images/stonebuddy/${src}`,label:['标准标识','网格制图','字体规范','色彩规范'][i] && id==='brand' ? ['标准标识','网格制图','字体规范','色彩规范'][i] : ''}))}))
+};
+const summitSections = [
+  ['summit-key','大会主视觉',['banner.jpg']],['summit-promo','会前宣传',['countdown.jpg']],['summit-signup','报名体验',['registration-updated.jpg']],['summit-event','现场氛围',[...Array.from({length:9},(_,i)=>`roll-${i+1}.jpg`),'flag-3.jpg','flag-4.jpg']],['summit-product','产品传播',['flyer-shen-1.jpg','flyer-shen-2.jpg','flyer-stone-1.jpg','flyer-stone-2.jpg']]
+];
+cases.summit = {title:'2026年四通集团AIG数字员工大会',kicker:'长沙峰会 · 主视觉与线下宣传物料设计',summary:'围绕大会的线下传播与现场展示需求，设计统一的活动主视觉，并将视觉语言延伸至签到板、易拉宝、宣传单、刀旗、启动屏、活动海报、Banner 和报名界面，覆盖会前宣传与活动现场。',tags:['主视觉','线下物料','活动传播'],facts:[['项目职责','整体主视觉设计、现场物料设计统筹及各类宣传物料制作']],body:'',openingImage:'./images/summit/cover.jpg',images:[],
+  chapterSections:summitSections.map(([id,title],i)=>({id,index:String(i+1).padStart(2,'0'),eyebrow:title,title,paragraphs:[],focus:[]})),
+  chapterNavigation:summitSections.map(([id,label],i)=>({index:String(i+1).padStart(2,'0'),label,target:id})),
+  platforms:summitSections.map(([id,type,images])=>({type,chapterId:id,layout:'summit',images:images.map(src=>({src:`./images/summit/${src}`,label:''}))}))
+};
+
 const renderPlatformGrid = (platform, images) => `<div class="platform-grid">${images.map((image, imageIndex) => `
   <figure class="case-panel">
     <div class="platform-image"><img src="${image.src}" alt="${platform.title || platform.type} · ${image.label}" loading="lazy"></div>
-    <figcaption><span>${String(imageIndex + 1).padStart(2, '0')}</span><strong>${image.label}</strong></figcaption>
+    ${image.label ? `<figcaption><span>${String(imageIndex + 1).padStart(2, '0')}</span><strong>${image.label}</strong></figcaption>` : ''}
   </figure>`).join('')}</div>`;
 
 const renderPlatformMedia = (platform) => {
@@ -406,11 +431,11 @@ const renderChapterExperience = (selectedCase) => {
       </div>
       <h3>${chapter.title}</h3>
       <div class="case-chapter-paragraphs">${chapter.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}</div>
-      <div class="case-chapter-focus">
+      ${chapter.focus.length ? `<div class="case-chapter-focus">
         <span>设计重点</span>
         <p>${chapter.focus.join(' · ')}</p>
-        ${chapter.id === 'website' && selectedCase.projectLink ? `<a class="case-chapter-project-link" href="${selectedCase.projectLink.href}" target="_blank" rel="noreferrer">${selectedCase.projectLink.label}</a>` : ''}
-      </div>
+        ${selectedCase.projectLink && !selectedCase.projectLink.showInHeader && chapter.id === (selectedCase.projectLink.chapterId || 'website') ? `<a class="case-chapter-project-link" href="${selectedCase.projectLink.href}" target="_blank" rel="noopener noreferrer">${selectedCase.projectLink.label}</a>` : ''}
+      </div>` : ''}
     </section>`).join('');
   const navigation = selectedCase.chapterNavigation.map((item, index) => `
     <div class="case-chapter-nav-group">
@@ -478,8 +503,8 @@ const renderMobileCaseFlow = (selectedCase) => {
           <p><span>${chapter.index}</span>${chapter.eyebrow}</p>
           <h3>${chapter.title}</h3>
           ${chapter.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}
-          <div><span>设计重点</span><p>${chapter.focus.join(' · ')}</p></div>
-          ${chapter.id === 'website' && selectedCase.projectLink ? `<a href="${selectedCase.projectLink.href}" target="_blank" rel="noreferrer">${selectedCase.projectLink.label}</a>` : ''}
+          ${chapter.focus.length ? `<div><span>设计重点</span><p>${chapter.focus.join(' · ')}</p></div>` : ''}
+          ${selectedCase.projectLink && chapter.id === (selectedCase.projectLink.chapterId || 'website') ? `<a href="${selectedCase.projectLink.href}" target="_blank" rel="noopener noreferrer">${selectedCase.projectLink.label}</a>` : ''}
         </div>
         ${renderMobileImageSet(getMobileChapterMedia(selectedCase, chapter.id))}
       </section>`).join('')
@@ -590,7 +615,7 @@ document.querySelectorAll('.project').forEach((project) => {
       ? `<img class="case-opening-image case-panel" src="${selectedCase.openingImage}" alt="${selectedCase.title} 项目封面">`
       : '';
     if (selectedCase.platforms) {
-      if (!selectedCase.detailSections) {
+      if (!selectedCase.detailSections && !selectedCase.chapterSections) {
         const overallNotes = selectedCase.overall ? [
           ['问题', selectedCase.overall.problem],
           ['解决方案', selectedCase.overall.solution]
@@ -605,7 +630,7 @@ document.querySelectorAll('.project').forEach((project) => {
         <section class="platform-group case-copy-panel${platform.layout ? ` is-${platform.layout}` : ''}" id="${platform.chapterId ? `case-media-${platform.chapterId}` : `shen-platform-${index + 1}`}"${platform.chapterId ? ` data-case-chapter="${platform.chapterId}"` : ''} style="--reveal-delay:70ms">
           <header>
             <span>${String(index + 1).padStart(2, '0')}</span>
-            <div><p>${platform.type}</p></div>
+            <div><p>${platform.type}</p>${selectedCase.projectLink?.showInHeader && platform.chapterId === selectedCase.projectLink.chapterId ? `<a class="case-platform-project-link" href="${selectedCase.projectLink.href}" target="_blank" rel="noopener noreferrer">${selectedCase.projectLink.label}</a>` : ''}</div>
           </header>
           ${renderPlatformMedia(platform)}
         </section>`).join('');
@@ -697,11 +722,6 @@ menuOverlay.querySelector('.menu-backdrop').addEventListener('click', () => setM
 menuOverlay.querySelectorAll('.menu-links a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
 window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') setMenuOpen(false);
-});
-
-window.addEventListener('pointermove', (event) => {
-  document.documentElement.style.setProperty('--cursor-x', `${event.clientX}px`);
-  document.documentElement.style.setProperty('--cursor-y', `${event.clientY}px`);
 });
 
 window.addEventListener('load', () => {
